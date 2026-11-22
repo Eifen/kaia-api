@@ -9,7 +9,8 @@
     "migrations:create": "npm run typeorm -- migration:create",
     "migrations:generate": "npm run typeorm -- migration:generate -d src/models/dataSource.ts",
     "migrations:run": "npm run typeorm -- migration:run -d src/models/dataSource.ts",
-    "migrations:revert": "npm run typeorm -- migration:revert -d src/models/dataSource.ts"
+    "migrations:revert": "npm run typeorm -- migration:revert -d src/models/dataSource.ts",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up -d --build"
   },
   "keywords": [],
   "type": "module",
@@ -21,8 +22,10 @@
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^10.1.9",
     "@fastify/postgres": "^6.1.2",
     "@fastify/sensible": "^6.0.8",
+    "ajv-keywords": "^5.1.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "dotenv": "^18.0.10",

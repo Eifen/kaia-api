@@ -2,12 +2,21 @@ import fastify from "fastify";
 import postgres from '@fastify/postgres'
 import cors from '@fastify/cors'
 import { AppDataSource } from "./models/dataSource.js";
+import ajvKeywords from "ajv-keywords";
 import dotenv from 'dotenv'
+import multipart from '@fastify/multipart'
+import productRoutes from "./controllers/routes/products.routes.js";
 
 dotenv.config()
 
+//Resolvemos exportacion
+const keywordsPlugin = (ajvKeywords as unknown as { default?: any }).default ?? ajvKeywords;
+
 export const config = fastify({
-    logger: false //Referencia al sistema de registro, mensajes de . Colocar en false
+    logger: false, //Referencia al sistema de registro, mensajes de . Colocar en false
+    ajv: {
+        plugins: [[keywordsPlugin, ['instanceOf']]]
+    }
 })
 const port = process.env.PORT || '5000'
 const database = process.env['DATABASE_URL'] || ''
@@ -17,8 +26,18 @@ config.register(postgres, {
     connectionString: database
 })
 
+//Registramos el multipart
+config.register(multipart, {
+    attachFieldsToBody: 'keyValues',
+    limits: {
+        fileSize: 10 * 1024 * 1024, //10 MB maximo de imagen
+        files: 1
+    }
+})
+
 //Cors y rutas
 config.register(cors, {})
+config.register(productRoutes, { prefix: '/api-kaia' })
 
 //Connect DATABASE
 async function databaseConnect() {

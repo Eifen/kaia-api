@@ -3,7 +3,7 @@ import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 @Entity({ comment: "Tabla de productos" })
 export class Products {
     @PrimaryGeneratedColumn('uuid', { comment: 'product id' })
-    private readonly product_id!: string;
+    readonly product_id!: string;
     @Column({ type: 'varchar', length: 100, comment: 'nombre' })
     product_name!: string;
     @Column({ type: 'bigint', comment: 'precio' })
