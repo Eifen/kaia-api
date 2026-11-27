@@ -1,6 +1,7 @@
 import { DataSource } from "typeorm";
 import { Products } from "./entities/products.entity.js";
 import * as dot from 'dotenv'
+import { Users } from "./entities/users.entity.js";
 
 dot.config()
 
@@ -13,7 +14,8 @@ export const AppDataSource: DataSource = new DataSource({
     database: process.env.DATABASE?.toString() || '',
     synchronize: false,
     logging: false,
-    entities: [Products
+    entities: [Products,
+        Users
     ],
     subscribers: [],
     migrations: [process.env.MIGRATIONS || "src/models/server/migrations/*.ts"],
