@@ -17,6 +17,10 @@ export default class UserService {
 
     async create(req: FastifyRequest<{ Body: ICreateUsers }>, rep: FastifyReply<{ Reply: IHttpResponse<boolean> }>) {
         try {
+            const user = await this.database.getRepository(Users).findOne({
+                where: { "user_name": req.body.username }
+            })
+            if (user) throw new Error(ErrorMessages.USER_EXIST)
             this.usersEntity.user_name = req.body.username
             this.usersEntity.user_password = CryptoUsers.encrypt(req.body.password)
             await this.database.manager.save(this.usersEntity)

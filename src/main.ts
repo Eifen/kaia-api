@@ -6,6 +6,7 @@ import ajvKeywords from "ajv-keywords";
 import dotenv from 'dotenv'
 import multipart from '@fastify/multipart'
 import productRoutes from "./controllers/routes/products.routes.js";
+import userRoutes from "./controllers/routes/users.routes.js";
 
 dotenv.config()
 
@@ -15,7 +16,7 @@ const keywordsPlugin = (ajvKeywords as unknown as { default?: any }).default ?? 
 export const config = fastify({
     logger: false, //Referencia al sistema de registro, mensajes de . Colocar en false
     ajv: {
-        plugins: [[keywordsPlugin, ['instanceOf']]]
+        plugins: [[keywordsPlugin, ['instanceof']]]
     }
 })
 const port = process.env.PORT || '5000'
@@ -37,7 +38,8 @@ config.register(multipart, {
 
 //Cors y rutas
 config.register(cors, {})
-config.register(productRoutes, { prefix: '/api-kaia' })
+config.register(productRoutes, { prefix: '/api-kaia/products' })
+config.register(userRoutes, { prefix: '/api-kaia/users' })
 
 //Connect DATABASE
 async function databaseConnect() {

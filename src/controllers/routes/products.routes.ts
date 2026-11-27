@@ -8,7 +8,7 @@ const products = new ProductService(new Products(), AppDataSource)
 const productRoutes = async (fastify: FastifyInstance) => {
     fastify.addSchema(createProductSchema)
 
-    fastify.get('/products', async (req, rep) => {
+    fastify.get('/', async (req, rep) => {
         return products.get(rep)
     })
 }

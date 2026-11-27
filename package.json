@@ -10,7 +10,8 @@
     "migrations:generate": "npm run typeorm -- migration:generate -d src/models/dataSource.ts",
     "migrations:run": "npm run typeorm -- migration:run -d src/models/dataSource.ts",
     "migrations:revert": "npm run typeorm -- migration:revert -d src/models/dataSource.ts",
-    "docker:dev": "docker compose -f docker-compose.dev.yml up -d --build"
+    "docker:dev": "docker compose -f docker-compose.dev.yml up -d --build",
+    "init": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('hex'))\""
   },
   "keywords": [],
   "type": "module",
