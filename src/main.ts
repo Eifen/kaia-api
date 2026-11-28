@@ -7,6 +7,8 @@ import dotenv from 'dotenv'
 import multipart from '@fastify/multipart'
 import productRoutes from "./controllers/routes/products.routes.js";
 import userRoutes from "./controllers/routes/users.routes.js";
+import fastifyJwt from "@fastify/jwt";
+import authPlugin from './controllers/validations/authPlugin.validation.js'
 
 dotenv.config()
 
@@ -35,6 +37,9 @@ config.register(multipart, {
         files: 1
     }
 })
+
+//Registramos el jwt
+config.register(authPlugin)
 
 //Cors y rutas
 config.register(cors, {})

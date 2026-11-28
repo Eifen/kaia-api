@@ -12,21 +12,21 @@ const userRoutes = async (fastify: FastifyInstance) => {
     fastify.addSchema(createUserSchema)
 
     fastify.post<{ Body: ICreateUsers, Reply: IHttpResponse<boolean> }>('/create', {
-        schema: {
-            body: { $ref: "createUserSchema" }
-        },
-        preHandler: authFastify
+        onRequest: [fastify.jwtAuth]
     }, async (req, rep) => {
         return users.create(req, rep)
     })
 
-    fastify.post<{ Body: ICreateUsers, Reply: IHttpResponse<boolean> }>('/login', {
+    fastify.post<{ Body: ICreateUsers, Reply: IHttpResponse<string> }>('/login', {
         schema: {
             body: { $ref: "createUserSchema" }
         },
         preHandler: authFastify
     }, async (req, rep) => {
-        return users.login(req, rep)
+        const login = await users.login(req, rep)
+        if (login.body === 401) return rep.code(401).send({ body: '', message: login.message });
+        const token = fastify.jwt.sign(req.body)
+        return rep.send({ body: token, message: login.message })
     })
 }
 

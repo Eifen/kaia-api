@@ -30,7 +30,7 @@ export default class UserService {
         }
     }
 
-    async login(req: FastifyRequest<{ Body: ILogin }>, rep: FastifyReply<{ Reply: IHttpResponse<boolean> }>) {
+    async login(req: FastifyRequest<{ Body: ILogin }>, rep: FastifyReply<{ Reply: IHttpResponse<string> }>) {
         try {
             const user = await this.database.getRepository(Users).findOne({
                 where: { 'user_name': req.body.username }
@@ -41,9 +41,9 @@ export default class UserService {
             const decrypt = CryptoUsers.descrypt(user.user_password)
             //Validamos el password
             if (!decrypt || req.body.password !== decrypt) throw new Error(ErrorMessages.NO_ADMIN)
-            return rep.send({ body: true, message: InfoMessages.LOGIN })
+            return { body: 200, message: InfoMessages.LOGIN }
         } catch (error) {
-            return rep.code(401).send({ body: false, message: (error as Error).message })
+            return { body: 401, message: (error as Error).message }
         }
     }
 }
