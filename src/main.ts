@@ -9,6 +9,7 @@ import productRoutes from "./controllers/routes/products.routes.js";
 import userRoutes from "./controllers/routes/users.routes.js";
 import fastifyJwt from "@fastify/jwt";
 import authPlugin from './controllers/validations/authPlugin.validation.js'
+import fastifyCookie from "@fastify/cookie";
 
 dotenv.config()
 
@@ -40,6 +41,13 @@ config.register(multipart, {
 
 //Registramos el jwt
 config.register(authPlugin)
+
+//Registramos las cookies
+// config.register(fastifyCookie, {
+//     secret: process.env['COOKIE_SECRET']!,
+//     hook: "onRequest",
+//     parseOptions: {}
+// })
 
 //Cors y rutas
 config.register(cors, {})

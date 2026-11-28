@@ -25,7 +25,15 @@ const userRoutes = async (fastify: FastifyInstance) => {
     }, async (req, rep) => {
         const login = await users.login(req, rep)
         if (login.body === 401) return rep.code(401).send({ body: '', message: login.message });
-        const token = fastify.jwt.sign(req.body)
+        const token = fastify.jwt.sign({ username: req.body.username })
+
+        // rep.setCookie('token', token, {
+        //     httpOnly: true,
+        //     sameSite: 'lax',
+        //     path: '/',
+        //     maxAge: 60 * 60
+        // }) Usar en otra ocasion
+
         return rep.send({ body: token, message: login.message })
     })
 }

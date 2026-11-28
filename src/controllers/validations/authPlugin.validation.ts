@@ -11,7 +11,10 @@ declare module 'fastify' {
 
 const authPlugin = fp(async function (fastify: FastifyInstance, opts: any) {
     fastify.register(fastifyJwt, {
-        secret: process.env['JWT_SECRET']!
+        secret: process.env['JWT_SECRET']!,
+        sign: {
+            expiresIn: '1h'
+        }
     })
 
     fastify.decorate('jwtAuth', async function (req: FastifyRequest, rep: FastifyReply) {
